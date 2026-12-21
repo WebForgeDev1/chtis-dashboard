@@ -1,0 +1,228 @@
+<style>
+  #cemblog {
+    --brand-background: #FFFFFF;
+    --brand-text: #171313;
+    --brand-button: #49382F;
+    --brand-button-text: #FFFFFF;
+    --brand-border: #C9B69B;
+    --brand-card: #FFFFFF;
+    --brand-purple: #641AEE;
+
+    box-sizing: border-box;
+    background: var(--brand-background);
+    color: var(--brand-text);
+    font-family: 'Source Serif 4', Georgia, serif;
+  }
+
+  #cemblog *,
+  #cemblog *::before,
+  #cemblog *::after {
+    box-sizing: inherit;
+  }
+
+  #cemblog .article-header {
+    position: relative;
+    padding: 4.5rem 2rem 3.5rem;
+    background: var(--brand-purple);
+    color: var(--brand-button-text);
+    text-align: center;
+  }
+
+  #cemblog .article-header::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: var(--brand-purple);
+    content: '';
+  }
+
+  #cemblog .article-header::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: var(--brand-border);
+    content: '';
+  }
+
+  #cemblog .article-header h1,
+  #cemblog .article-header p,
+  #cemblog .article-header span {
+    color: var(--brand-button-text);
+  }
+
+  #cemblog .m-label {
+    margin: 0 0 1.1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  #cemblog .article-header h1 {
+    margin: 0;
+    font-size: clamp(2.6rem, 7vw, 4.8rem);
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 0.96;
+    color: var(--brand-button-text);
+  }
+
+  #cemblog .article-header h1 em {
+    color: inherit;
+  }
+
+  #cemblog .m-sub {
+    margin: 1.1rem 0 0;
+    font-size: 1.05rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  #cemblog .col {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+    background: var(--brand-card);
+    border-radius: 14px;
+  }
+
+  #cemblog .unit {
+    padding-top: 4.5rem;
+  }
+
+  #cemblog .unit:first-of-type {
+    padding-top: 3.5rem;
+  }
+
+  #cemblog h2 {
+    margin: 0 0 0.3rem;
+    color: var(--brand-text);
+    font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  #cemblog .sub {
+    margin: 0 0 1.2rem;
+    color: var(--brand-text);
+    font-size: 0.95rem;
+    font-style: italic;
+  }
+
+  #cemblog p {
+    margin: 0 0 1.1rem;
+    color: var(--brand-text);
+    font-size: 1.02rem;
+    line-height: 1.85;
+  }
+
+  #cemblog p:last-of-type {
+    margin-bottom: 0;
+  }
+
+  #cemblog h3 {
+    margin: 1.6rem 0 0.5rem;
+    color: var(--brand-purple);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+  }
+
+  #cemblog .chapter-title {
+    margin-top: 0;
+  }
+
+  #cemblog .photo {
+    margin: 2rem 0 0;
+    text-align: center;
+  }
+
+  #cemblog .frame {
+    display: flex;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid var(--brand-border);
+    border-radius: 2px;
+  }
+
+  #cemblog .frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #cemblog .photo figcaption {
+    margin-top: 0.9rem;
+    color: var(--brand-text);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    font-style: italic;
+  }
+
+  @media (max-width: 700px) {
+    #cemblog .article-header {
+      padding: 3rem 1.25rem 2.25rem;
+    }
+  }
+</style>
+
+<div id="cemblog">
+
+  <header class="article-header">
+    <p class="m-label">Patrimoine · Le Mans, Pays de la Loire</p>
+    <h1>Nos <em>Géants</em></h1>
+    <p class="m-sub">Tiote Léa &amp; Franthias</p>
+  </header>
+
+  <main class="col">
+    <section class="unit">
+      <h2>Tiote Léa</h2>
+      <p>En 1950, Pierre Mauroy avait contribué à la fondation de la Fédération Léo Lagrange, qui comprenait énormément d'activités culturelles ou sportives destinées aux jeunes. En 2000, la fédération fêtait ses 50 ans à l'occasion du congrès. Parmi les projets mis en place par la fédération régionale du Nord-Pas-de-Calais pour célébrer cet anniversaire… la confection d'une géante ! Le choix se porta sur une figure féminine pour rappeler le combat pour l'égalité hommes-femmes, et il fut aussi décidé de lui donner une origine maghrébine, à l'image des jeunes des structures qui menaient le projet à bien.</p>
+      <p>Durant plusieurs années, la jolie Léa avait sillonné de nombreux clubs Léo Lagrange et avait même pris part à une animation sur un marché à Lille. C'était le club de Somain qui était chargé de son stockage, et différents groupes pouvaient l'utiliser, parmi lesquels Famars, Quérénaing, Somain. Son parrain était Pierre Mauroy en personne. Mais quelques années plus tard, elle se voyait déjà remisée : certains disaient qu'elle avait la fâcheuse habitude d'attirer la pluie durant ses sorties !</p>
+      <h3>L'adoption par Ch'tis en Maine</h3>
+      <p>En 2007, Madame Vandenberghe, qui avait suivi et participé au projet de près, prenait la direction du Mans. En 2008, elle adhérait à une association de nordistes, et en prenait la présidence deux ans plus tard. Dans le but de redynamiser l'association avec de nouvelles animations, elle eut l'idée d'adopter Léa… et de la faire venir jusqu'au Mans. Cela s'est passé en 2011. C'est ainsi qu'elle est devenue <strong>Tiote Léa</strong>, et qu'elle a trouvé au Mans une marraine en la personne de Marietta Karamanli, députée.</p>
+      <h3>Une vie mancelle bien remplie</h3>
+      <p>Ensuite, Léa a pu participer à plusieurs événements locaux : la parade du Festival du Cirque, le passage du Tour de France en Sarthe, des événements de Le Mans Solidaire, de grandes expositions. Mais en 2022, Tiote Léa avait besoin d'une restauration : ses cheveux étaient abîmés par la pluie, une oreille avait été cassée, tout comme l'une de ses mains. Cette restauration a pu avoir lieu à Ronchin (Nord) par le géantier Dorian Demarcq, qui avait contribué à sa création en 2000.</p>
+      <p>On peut dire que Léa a vu du pays, entre sa terre du Nord natale, son baptême à Paris et sa nouvelle vie en Pays de la Loire. Curieusement, elle manquait à tous les recensements et tous les livres sur le sujet, avant de figurer aujourd'hui dans le superbe livre « Gigantia », réalisé en Espagne avec le concours de Tristan Sadones, jeune belge grand chasseur de géants. Elle n'est d'ailleurs pas la seule géante du Mans : la compagnie Quai de Scène en détient trois autres, nommés Charly, Liza et Monsieur Loyal.</p>
+      <figure class="photo">
+        <div class="frame"><img src="https://picsum.photos/1600/700?random=2" alt=""></div>
+        <figcaption>Tiote Léa</figcaption>
+      </figure>
+    </section>
+
+    <section class="unit">
+      <h2>Franthias, le ch'ti Géant à l'œil d'Or</h2>
+      <p class="sub">Conte des élèves de 1<sup>re</sup> Bac Pro ASSPD &amp; HPS, année 2022-2023</p>
+      <h3 class="chapter-title">1. Un Géant pas comme les autres</h3>
+      <p>Il était une fois, dans le Nord de la France, au pays des Géants, un Géant qui s'appelait Franthias. Quel drôle de prénom ! Sa mère voulait l'appeler François, mais son père préférait le prénom de Mathias. Alors ses parents avaient décidé de le prénommer Franthias, comme symbole de leur amour envers leur fils. Franthias avait aussi un signe très distinctif : ses yeux étaient hétérochromes. L'un était vert et l'autre d'or.</p>
+      <p>En grandissant, Franthias était devenu forgeron. Mais il était également poète : il adorait la poésie qui, selon lui, était comme de la « magie ». Né à Lille, il travaillait dans un atelier de la rue de Béthune, non loin de la Grand Place et de la Vieille Bourse, où il aimait flâner après le travail parmi les bouquinistes et les brocanteurs.</p>
+      <p>Le soir de son dix-huitième anniversaire, il dîna à l'estaminet du Chaudron de la Sorcière, dans le Vieux-Lille, avec ses parents. Le lendemain, premier jour de sa dix-neuvième année, son œil d'or s'éclaira : dès que Franthias prit un objet métallique de la forge, celui-ci se transforma… en or ! Il s'empressa de rentrer chez lui raconter cette découverte incroyable à ses parents.</p>
+      <h3>2. Le secret des parents</h3>
+      <p>Mais ses parents, eux, ne furent pas étonnés. Une légende racontait qu'une fois par siècle, un Géant naissait avec des yeux hétérochromes dont un en or, capable de transformer les choses en or dès l'âge de dix-huit ans. Ses parents avaient choisi de ne rien lui dire, afin qu'il grandisse avec le goût des choses simples et garde une âme pure.</p>
+      <p>Franthias se sentait à la fois excité et inquiet du pouvoir qu'il venait de découvrir. Connaissant la misère et les inégalités qui règnent encore à travers le monde, il décida de partir. Il prépara son baluchon, sans oublier ses feuilles de parchemin, son encrier et sa plume, dit au revoir à ses parents, et partit.</p>
+      <figure class="photo">
+        <div class="frame"><img src="https://picsum.photos/1600/700?random=4" alt=""></div>
+      </figure>
+    </section>
+
+    <section class="unit">
+      <h3 class="chapter-title">3. Le grand tour du monde</h3>
+      <p>Franthias resta d'abord en France, découvrit Paris et la Tour Eiffel, et commença son grand projet : forger de petits objets en or et les distribuer aux plus nécessiteux. Puis l'Italie et le Colisée ; il s'aperçut qu'il y avait beaucoup de gens démunis, surtout arrivés de contrées lointaines, épuisés, sans abri ni ressources.</p>
+      <p>Il continua ses voyages : la cathédrale du Salut à Bucarest, la mosquée Bleue d'Istanbul, les pyramides d'Égypte, l'île de Gorée au Sénégal en souvenir de l'histoire de l'esclavage. Puis l'Asie : le Taj Mahal en Inde, la Grande Muraille de Chine. Il rencontra des elfes, des gobelins, des fées ; en Inde, il dut combattre des serpents, en Chine il chevaucha des dragons !</p>
+      <h3>4. Frida</h3>
+      <p>Un jour, il arriva au Mexique. Alors qu'il écrivait ses vers dans un estaminet mexicain, une femme au visage doux, aux yeux et cheveux très noirs, vint s'installer à sa table. Elle s'appelait Frida et était artiste peintre. Intriguée par ses poèmes, elle proposa de les illustrer grâce à ses peintures.</p>
+      <p>Entre Frida et Franthias, ce fut un coup de foudre artistique. Mais chacun gardait un secret : Franthias n'avait jamais parlé de son œil d'or, et Frida devenait étrangement angoissée à l'approche de chaque soir. Un jour, il lui demanda pourquoi, et elle se confia, lui livrant enfin son secret. Frida n'était pas seulement une des rares femmes artistes-peintres : c'était aussi une femme engagée pour les droits des femmes. Et Frida partageait sa…</p>
+    </section>
+  </main>
+</div>
