@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partenaires – Ch'tis en Maine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand-background: #FFFFFF;
+      --brand-text: #171313;
+      --brand-button: #49382F;
+      --brand-button-text: #FFFFFF;
+      --brand-border: #C9B69B;
+      --brand-purple: #641AEE;
+      --brand-purple-soft: #E8DEFF;
+      --brand-surface: #F7F3FF;
+      --gold: #e8b84b;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Source Sans 3', sans-serif; background: var(--brand-background); color: var(--brand-text); }
+
+    nav { background: var(--brand-purple); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    nav .logo { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.15rem; font-weight: 700; text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    nav ul a:hover, nav ul a.active { color: var(--gold); }
+
+    .hero { background: var(--brand-purple); color: #fff; text-align: center; padding: 4rem 2rem 3rem; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 18px, rgba(255,255,255,0.04) 18px, rgba(255,255,255,0.04) 19px); }
+    .hero-badge { display: inline-block; background: var(--gold); color: var(--brand-text); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 18px; border-radius: 20px; margin-bottom: 1.2rem; position: relative; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; color: #fff; position: relative; margin-bottom: 0.85rem; }
+    .hero p { font-size: 1.05rem; color: var(--brand-purple-soft); max-width: 560px; margin: 0 auto; position: relative; line-height: 1.65; }
+
+    .page { max-width: 1400px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+    .intro-bar { background: var(--brand-background); border: 1px solid var(--brand-border); border-radius: 8px; margin: 2rem 0 0; padding: 1rem 1.25rem; font-size: 0.95rem; color: var(--brand-button); line-height: 1.65; }
+
+    .section-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--brand-purple); margin: 2.75rem 0 1.25rem; padding-bottom: 0.55rem; border-bottom: 2px solid var(--gold); display: flex; align-items: center; gap: 10px; }
+    .section-dot { width: 10px; height: 10px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+    .partners-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+
+    .partner-card { background: var(--brand-background); border: 1px solid var(--brand-border); border-radius: 12px; padding: 1.25rem 1.3rem; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s; }
+    .partner-card:hover { border-color: var(--brand-purple); box-shadow: 0 6px 24px rgba(100,26,238,0.12); transform: translateY(-2px); }
+    .partner-card:hover .partner-arrow { transform: translateX(4px); }
+
+    .partner-top { display: flex; align-items: flex-start; gap: 13px; }
+
+    .partner-icon { width: 46px; height: 46px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+    .partner-icon svg { width: 100%; height: 100%; }
+
+    .ic-culture { background: #e6f1fb; }
+    .ic-music   { background: #e1f5ee; }
+    .ic-social  { background: #faeeda; }
+    .ic-ville   { background: #f0f4f8; }
+    .ic-bank    { background: #eaf3de; }
+    .ic-prefo   { background: #fbeaf0; }
+    .ic-metro   { background: #EEEDFE; }
+    .ic-dept    { background: #FAECE7; }
+    .ic-church  { background: #f3efe8; }
+
+    .partner-name { font-family: 'Playfair Display', serif; font-size: 0.97rem; font-weight: 700; color: var(--brand-purple); line-height: 1.35; }
+    .partner-since { display: inline-block; margin-top: 5px; font-size: 11px; background: #fff8e7; color: #9a6d00; padding: 2px 9px; border-radius: 12px; border: 1px solid #e8b84b; font-weight: 600; }
+    .partner-desc { font-size: 0.875rem; color: var(--brand-button); line-height: 1.6; }
+    .partner-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--brand-border); }
+    .partner-url { font-size: 11px; color: var(--brand-button); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
+    .partner-arrow { font-size: 15px; color: var(--brand-purple); flex-shrink: 0; transition: transform 0.2s; }
+
+    footer { background: var(--brand-purple); color: #FFFFFF; text-align: center; padding: 2rem 1rem; font-size: 0.85rem; margin-top: 4rem; }
+    footer a { color: var(--gold); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      nav ul { gap: 1rem; }
+      .hero { padding: 2.5rem 1.25rem 2rem; }
+      .partners-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+
+<div class="hero">
+  <div class="hero-badge">Ch'tis en Maine</div>
+  <h1>Nos Partenaires</h1>
+  <p>Des acteurs locaux engagés à nos côtés pour partager la culture, la convivialité et les traditions du Nord dans la Sarthe.</p>
+</div>
+
+<div class="page">
+  <div class="intro-bar">
+    Depuis sa création, Ch'tis en Maine développe des liens forts avec des associations, institutions et acteurs culturels du territoire. Un grand merci à tous nos partenaires pour leur soutien !
+  </div>
+
+  <!-- CULTURE & CINÉMA -->
+  <h2 class="section-title"><span class="section-dot"></span>Culture &amp; Cinéma</h2>
+  <div class="partners-grid">
+
+    <a class="partner-card" href="https://www.les-cineastes.fr/" title="Les Cinéastes">
+      <div class="partner-top">
+        <div class="partner-icon ic-culture">
+          <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="5" y="18" width="36" height="22" rx="3" fill="#bbd4ec" stroke="#1a3a5c" stroke-width="2"/>
+            <line x1="5" y1="26" x2="41" y2="26" stroke="#1a3a5c" stroke-width="1.5"/>
+            <line x1="5" y1="32" x2="41" y2="32" stroke="#1a3a5c" stroke-width="1.5"/>
+            <line x1="15" y1="18" x2="15" y2="40" stroke="#1a3a5c" stroke-width="1.5"/>
+            <line x1="25" y1="18" x2="25" y2="40" stroke="#1a3a5c" stroke-width="1.5"/>
+            <line x1="35" y1="18" x2="35" y2="40" stroke="#1a3a5c" stroke-width="1.5"/>
+            <rect x="5" y="10" width="36" height="9" rx="2" fill="#1a3a5c"/>
+            <rect x="9"  y="11.5" width="5" height="6" rx="1" fill="#e8b84b"/>
+            <rect x="19" y="11.5" width="5" height="6" rx="1" fill="#e8b84b"/>
+            <rect x="29" y="11.5" width="5" height="6" rx="1" fill="#e8b84b"/>
+          </svg>
+        </div>
+        <div>
+          <div class="partner-name">Les Cinéastes</div>
+          <span class="partner-since">Partenaire depuis 2014</span>
+        </div>
+      </div>
+      <div class="partner-desc">Dès 2014, Les Cinéastes accueillaient Ch'tis en Maine dans le cadre de ses FesCh'tivals "Si la Mine m'était contée" (2014) et "Un carnaval en Nord" (2016). Depuis 2016, un vendredi par trimestre, nous y proposons un documentaire sur le Nord de la France. Durant chaque vacances scolaires, un film d'animation des Films du Nord est proposé aux enfants.</div>
+      <div class="partner-footer">
+        <span class="partner-url">les-cineastes.fr</span>
+        <span class="partner-arrow">→</span>
+      </div>
+    </a>
+
+    <a class="partner-card" href="https://opentalent.fr/structures/36933" target="_blank" rel="noopener" title="L'Union musicale de Pontlieue">
+      <div class="partner-top">
+        <div class="partner-icon ic-music">
+          <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="16" cy="34" rx="5" ry="3.5" fill="#1a7a50"/>
+            <ellipse cx="32" cy="30" rx="5" ry="3.5" fill="#1a7a50"/>
+            <line x1="21" y1="34" x2="21" y2="12" stroke="#1a7a50" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="37" y1="30" x2="37" y2="12" stroke="#1a7a50" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="21" y1="12" x2="37" y2="16" stroke="#1a7a50" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="partner-name">L'Union musicale de Pontlieue</div>
+          <span class="partner-since">Partenaire depuis 2014</span>
+        </div>
+      </div>
+      <div class="partner-desc">Depuis 2014, l'Union Musicale de Pontlieue participe chaque année au traditionnel concert de la Saint Nicolas de Ch'tis en Maine. L'orchestre a également accompagné la chorale Musiko'Métis lors du mariage de nos géants Tiote Léa et Franthias.</div>
+      <div class="partner-footer">
+        <span class="partner-url">opentalent.fr</span>
+        <span class="partner-arrow">→</span>
+      </div>
+    </a>
+
+    <a class="partner-card" href="https://www.facebook.com/musikometis/photos/" target="_blank" rel="noopener" title="Musiko'Métis">
+      <div class="partner-top">
+        <div class="partner-icon ic-music">
+          <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="16" cy="34" rx="5" ry="3.5" fill="#1a7a50"/>
+            <ellipse cx="32" cy="30" rx="5" ry="3.5" fill="#1a7a50"/>
+            <line x1="21" y1="34" x2="21" y2="12" stroke="#1a7a50" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="37" y1="30" x2="37" y2="12" stroke="#1a7a50" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="21" y1="12" x2="37" y2="16" stroke="#1a7a50" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="13" cy="20" r="4" fill="#e8b84b" opacity="0.7"/>
+            <circle cx="23" cy="14" r="3" fill="#e8b84b" opacity="0.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="partner-name">Musiko'Métis</div>
+        </div>
+      </div>
+      <div class="partner-desc">En 2024, la chorale Musiko'Métis a animé le mariage de nos géants. En 2025, elle a rejoint l'Harmonie de Pontlieue lors du concert de la Saint Nicolas.</div>
+      <div class="partner-footer">
+        <span class="partner-url">facebook.com / musikometis</span>
+        <span class="partner-arrow">→</span>
+      </div>
+    </a>
+
+    <a class="partner-card" href="https://www.homogene72.net/" target="_blank" rel="noopener" title="Homogène">
+      <div class="partner-top">
+        <div class="partner-icon ic-culture">
+          <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="23" cy="23" r="14" fill="#bbd4ec" stroke="#1a3a5c" stroke-width="2"/>
+            <circle cx="23" cy="23" r="8" fill="#8ab4d8" stroke="#1a3a5c" stroke-width="1.5"/>
+            <circle cx="23" cy="23" r="3" fill="#1a3a5c"/>
+            <line x1="23" y1="9" x2="23" y2="4" stroke="#1a3a5c" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="37" y1="23" x2="42" y2="23" stroke="#1a3a5c" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="partner-name">Homogène</div>
+        </div>
+      </div>
+      <div class="partner-desc">En 2025, Homogène a participé à l'un de nos Vendredis du Ciné Ch'ti ayant pour thème l'histoire d'un jeune picard devenu star de la vie culturelle française.</div>
+      <div class="partner-footer">
+        <span class="partner-url">homogene72.net</span>
+        <span class="partner-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- VIE SOCIALE -->
+  <h2 class="section-title"><span class="section-dot"></span>Vie sociale &amp; Centres sociaux</h2>
+  <div class="partners-grid">
+
+    <a class="partner-card" href="https://www.facebook.com/larbrelieudaccueil/" target="_blank" rel="noopener" title="L'Arbre">
+      <div class="partner-top">
+        <div class="partner-icon ic-social">
+          <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="31" width="6" height="10" rx="2" fill="#7a4d1e"/>
+            <ellipse cx="23" cy="28" rx="14" ry="10" fill="#3d8c3d"/>
+            <ellipse cx="16" cy="22" rx="10" ry="8"  fill="#4aa84a"/>
+            <ellipse cx="30" cy="22" rx="10" ry="8"  fill="#4aa84a"/>
+            <ellipse cx="23" cy="16" rx="9"  ry="7"  fill="#5ec05e"/>
+          </svg>
+        </div>
+        <div>
+          <div class="partner-name">L'Arbre – Espace de vie sociale</div>
+          <span class="partner-since">Partenaire depuis 2014</span>
+        </div>
+      </div>
+      <div class="partner-desc">Depuis 2014, L'ARBRE et Ch'tis en Maine partagent un local mis à disposition par Le Mans Habitat. À l'occasion des 90 ans de Ch'tis en Maine, les deux associations ont organisé ensemble une animation dans le quartier des Sablons en 2019 : Frites et soupes en fête.</div>
+      <div class="partner-footer">
+        <span class="partner-url">facebook.com / L'Arbre</span>
+        <span class="partner-arrow">→</span>
+      </div>
+    </a>
+
+    <a class="partner-card" href="https://lekaleidoscope-umcs.centres-sociaux.fr/" target="_blank" rel="noopener" title="Le Kaléidoscope">
+      <div class="partner-top">
+        <div class="partner-icon ic-culture">
+          <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="23,5 41,23 23,41 5,23" fill="#c7ddf5" stroke="#1a3a5c" stroke-width="2"/>
+            <polygon points="23,12 36,23 23,34 10,23" fill="#8ab4d8" stroke="#1a3a5c" stroke-width="1.5"/>
+            <polygon points="23,19 29,23 23,27 17,23" fill="#1a3a5c"/>
+          </svg>
+        </div>
+        <div>
+          <div class="partner-name">Le Kaléidoscope – Centre social des Sablons</div>
+          <span class="partner-since">Partenaire depuis 2011</span>
+        </div>
+      </div>
+      <div class="partner-desc">Depuis 2011, Ch'tis en Maine organise des animations dans les locaux du Centre Social : cuisine, concerts et exposition pour la Saint Nicolas, initiation au jeu de paume et au javelot pour les enfants. Le Centre Social a participé au Grand Carnaval en 2023, et Ch'tis en Maine y tient ses assemblées générales.</div>
+      <div class="partner-footer">
+        <span class="partner-url">centres-sociaux.fr</span>
+        <span class="partner-arrow">→</span>
+      </div>
+    </a>
+
+    <a class="partner-card" href="https://www.facebook.com/tiwizisarthe/" target="_blank" rel="noopener" title="Tiwizi">
+      <div class="partner-top">
+        <div class="partner-icon ic-social">
+          <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="31" width="6" height="10" rx="2" fill="#7a4d1e"/>
+            <ellipse cx="23" cy="28" rx="14" ry="10" fill="#d4a55a"/>
+            <ellipse cx="16" cy="22" rx="10" ry="8"  fill="#e8b84b"/>
+            <ellipse cx="30" cy="22" rx="10" ry="8"  fill="#e8b84b"/>
+            <ellipse cx="23" cy="16" rx="9"  ry="7"  fill="#f5d080"/>
+          </svg>
+        </div>
+        <div>
+          <div class="partner-name">Tiwizi</div>
+        </div>
+      </div>
+      <div class="partner-desc">Tiwizi a participé deux fois aux Vendredis du Ciné Ch'ti à l'occasion du nouvel an berbère (en 2018 et 2019). Après la projection, Tiwizi proposait une dégustation de spécialités kabyles.</div>
+      <div class="partner-footer">
+        <span class="partner-url">facebook.com / tiwizisarthe</span>
+        <span class="partner-arrow">→</span>
+      </div>
+    </a>
+
+    <a class="partner-card" href="https://acmacaraibes.com/" target="_blank" rel="noopener" title="ACMA Caraïbes">
+      <div class="partner-top">
+        <div class="partner-icon ic-social">
+          <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="23" cy="22" r="14" fill="#faeeda" stroke="#b87c2a" stroke-width="1.8"/>
+            <path d="M14 22 Q23 10 32 22 Q23 34 14 22 Z" fill="#d4a55a" opacity="0.7"/>
+            <circle cx="23" cy="22" r="4" fill="#b87c2a"/>
+            <line x1="23" y1="8" x2="23" y2="36" stroke="#b87c2a" stroke-width="1.2" stroke-dasharray="2 2"/>
+            <line x1="9" y1="22" x2="37" y2="22" stroke="#b87c2a" stroke-width="1.2" stroke-dasharray="2 2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="partner-name">ACMA Caraïbes</div>
+        </div>
+      </div>
+      <div class="partner-desc">De 2015 à 2019, ACMA Caraïbes prêtait sa vaisselle à Ch'tis en Maine pour ses repas dansants sur le thème du Carnaval de Dunkerque. Un lien d'amitié s'est créé, chacun s'invitant aux animations de l'autre. En 2026, Ch'tis en Maine a participé à la journée Ambians Carnaval d'ACMA Caraïbes.</div>
+      <div class="partner-footer">
+        <span class="partner-url">acmacaraibes.com</span>
+        <span class="partner-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- Centre paroissial Saint Bernard des Sablons -->
+    <div class="partner-card" title="Centre paroissial Saint Bernard des Sablons">
+      <div class="partner-top">
+        <div class="partner-icon ic-church">
+          <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="22" width="18" height="18" rx="1" fill="#e8dcc8" stroke="#8a6a30" stroke-width="1.8"/>
+            <polygon points="23,8 36,22 10,22" fill="#c8a96e" stroke="#8a6a30" stroke-width="1.5" stroke-linejoin="round"/>
+            <rect x="20" y="30" width="6" height="10" rx="1" fill="#8a6a30" opacity="0.6"/>
+            <line x1="23" y1="4" x2="23" y2="8" stroke="#8a6a30" stroke-width="2" stroke-linecap="round"/>
+            <line x1="21" y1="6" x2="25" y2="6" stroke="#8a6a30" stroke-width="2" stroke-linecap="round"/>
+            <rect x="16" y="25" width="4" height="4" rx="0.5" fill="#8a6a30" opacity="0.4"/>
+            <rect x="26" y="25" width="4" height="4" rx="0.5" fill="#8a6a30" opacity="0.4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="partner-name">Centre paroissial Saint Bernard des Sablons</div>
+          <span class="partner-since">Partenaire depuis 2014</span>
+        </div>
+      </div>
+      <div class="partner-desc">Depuis 2014 et durant plusieurs années, le Centre paroissial Saint Bernard des Sablons a chaleureusement accueilli notre concert de la Saint Nicolas, suivi d'un goûter aux saveurs du Nord avec notamment les traditionnelles coquilles de Noël (brioches).</div>
+      <div class="partner-footer"></div>
+    </div>
+
+  </div>
+
+  <!-- LE MANS & MÉTROPOLE -->
+  <h2 class="section-title"><span class="section-dot"></span>Ville du Mans &amp; Métropole</h2>
+  <div class="partners-grid">
+
+    <a class="partner-card" href="https://www.lemans.fr/mes-activites/vie-associative" target="_blank" rel="noopener" title="Ville du Mans">
+      <div class="partner-top">
+        <div class="partner-icon ic-ville">
+          <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6"  y="22" width="34" height="18" rx="1" fill="#c5d8ed" stroke="#1a3a5c" stroke-width="1.8"/>
+            <rect x="11" y="27" width="5" height="7" rx="1" fill="#1a3a5c" opacity="0.5"/>
+            <rect x="20.5" y="27" width="5" height="7" rx="1" fill="#1a3a5c" opacity="0.5"/>
+            <rect x="30" y="27" width="5" height="7" rx="1" fill="#1a3a5c" opacity="0.5"/>
+            <polygon points="23,6 40,22 6,22" fill="#1a3a5c"/>
+            <rect x="20" y="34" width="6" height="6" rx="1" fill="#1a3a5c" opacity="0.7"/>
+            <line x1="23" y1="6" x2="23" y2="3" stroke="#e8b84b" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="23" cy="2.5" r="1.5" fill="#e8b84b"/>
+          </svg>
+        </div>
+        <div>
+          <div class="partner-name">Ville du Mans</div>
+          <span class="partner-since">Partenaire depuis 2014</span>
+        </div>
+      </div>
+      <div class="partner-desc">Depuis 2014, la Ville du Mans soutient financièrement chacun de nos événements importants : FesCh'tivals, 90 ans de l'association… Chaque année, elle met également à notre disposition un chalet durant 2 à 4 jours lors du marché de Noël.</div>
+      <div class="partner-footer">
+        <span class="partner-url">lemans.fr / vie associative</span>
+        <span class="partner-arrow">→</span>
+      </div>
+    </a>
+
+    <a class="partner-card" href="https://www.facebook.com/groups/1865315227128184/" target="_blank" rel="noopener" title="Le Mans Solidaire">
+      <div class="partner-top">
+        <div class="partner-icon ic-social">
+          <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 28 C8 24, 11 20, 15 20 L20 20 C21 20 22 21 22 22 L22 22 C22 21 23 20 24 20 L27 20 C28 20 29 21 29 22 C29 21 30 20 31 20 C32 20 33 21 33 22 C33 21 34 20 35 20 C36.5 20 38 21.5 38 23 L38 28 C38 33 34 37 29 37 L20 37 C14 37 8 33 8 28 Z" fill="#d4a55a" stroke="#b87c2a" stroke-width="1.5"/>
+            <path d="M8 28 L4 24 C3 23 3 21.5 4 20.5 L5 19.5 C6 18.5 7.5 18.5 8.5 19.5 L12 23" fill="#d4a55a" stroke="#b87c2a" stroke-width="1.5" stroke-linejoin="round"/>
+            <line x1="22" y1="22" x2="22" y2="30" stroke="#b87c2a" stroke-width="1.2" stroke-dasharray="2 2"/>
+            <line x1="29" y1="22" x2="29" y2="30" stroke="#b87c2a" stroke-width="1.2" stroke-dasharray="2 2"/>
+            <line x1="33" y1="22" x2="33" y2="30" stroke="#b87c2a" stroke-width="1.2" stroke-dasharray="2 2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="partner-name">Le Mans Solidaire</div>
+        </div>
+      </div>
+      <div class="partner-desc">Depuis 2012, Ch'tis en Maine participe chaque année à l'animation "Le Mans goûte le monde", devenue depuis 2023 "La journée de la solidarité", en proposant une spécialité culinaire du Nord.</div>
+      <div class="partner-footer">
+        <span class="partner-url">facebook.com / Le Mans Solidaire</span>
+        <span class="partner-arrow">→</span>
+      </div>
+    </a>
+
+    <a class="partner-card" href="https://www.lemans.fr/mes-activites/culture/archives/le-developpement-culturel" target="_blank" rel="noopener" title="Développement & Action culturels">
+      <div class="partner-top">
+        <div class="partner-icon ic-music">
+          <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="7" y1="15" x2="39" y2="15" stroke="#1a7a50" stroke-width="1.8"/>
+            <line x1="7" y1="20" x2="39" y2="20" stroke="#1a7a50" stroke-width="1.8"/>
+            <line x1="7" y1="25" x2="39" y2="25" stroke="#1a7a50" stroke-width="1.8"/>
+            <line x1="7" y1="30" x2="39" y2="30" stroke="#1a7a50" stroke-width="1.8"/>
+            <line x1="7" y1="35" x2="39" y2="35" stroke="#1a7a50" stroke-width="1.8"/>
+            <ellipse cx="18" cy="33.5" rx="4" ry="2.5" fill="#1a7a50"/>
+            <line x1="22" y1="33.5" x2="22" y2="13" stroke="#1a7a50" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="30" cy="28.5" rx="4" ry="2.5" fill="#1a7a50"/>
+            <line x1="34" y1="28.5" x2="34" y2="13" stroke="#1a7a50" stroke-width="2" stroke-linecap="round"/>
+            <line x1="22" y1="13" x2="34" y2="16" stroke="#1a7a50" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="partner-name">Développement &amp; Action culturels (DEVAC)</div>
+          <span class="partner-since">Partenaire depuis 2014</span>
+        </div>
+      </div>
+      <div class="partner-desc">Dès 2014, le service culturel de la Ville du Mans a soutenu les activités culturelles de Ch'tis en Maine : expositions, deux FesCh'tivals, 90 ans de l'association, et le mariage de nos géants.</div>
+      <div class="partner-footer">
+        <span class="partner-url">lemans.fr / développement culturel</span>
+        <span class="partner-arrow">→</span>
+      </div>
+    </a>
+
+    <a class="partner-card" href="https://www.lemansmetropole.fr/un-territoire-qui-bouge/associations" target="_blank" rel="noopener" title="Le Mans Métropole">
+      <div class="partner-top">
+        <div class="partner-icon ic-metro">
+          <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 12 L20 8 L30 14 L40 10 L40 36 L30 32 L20 38 L10 34 Z" fill="#d0ccf8" stroke="#5048c8" stroke-width="1.8" stroke-linejoin="round"/>
+            <line x1="20" y1="8"  x2="20" y2="38" stroke="#5048c8" stroke-width="1.2" stroke-dasharray="2 3"/>
+            <line x1="30" y1="14" x2="30" y2="32" stroke="#5048c8" stroke-width="1.2" stroke-dasharray="2 3"/>
+            <circle cx="23" cy="22" r="3" fill="#5048c8"/>
+            <line x1="23" y1="19" x2="23" y2="12" stroke="#5048c8" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="partner-name">Le Mans Métropole – Politique de la ville</div>
+        </div>
+      </div>
+      <div class="partner-desc">Comme la Ville du Mans, Le Mans Métropole soutient financièrement chacun de nos événements importants qui touchent le quartier des Sablons, dans le cadre de la Politique de la Ville.</div>
+      <div class="partner-footer">
+        <span class="partner-url">lemansmetropole.fr / associations</span>
+        <span class="partner-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- INSTITUTIONS & ÉTAT -->
+  <h2 class="section-title"><span class="section-dot"></span>Institutions &amp; État</h2>
+  <div class="partners-grid">
+
+    <a class="partner-card" href="https://www.sarthe.fr" target="_blank" rel="noopener" title="Conseil départemental de la Sarthe">
+      <div class="partner-top">
+        <div class="partner-icon ic-dept">
+          <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M23 5 L38 12 L38 28 C38 35 31 41 23 43 C15 41 8 35 8 28 L8 12 Z" fill="#f5cfc0" stroke="#c0562a" stroke-width="2" stroke-linejoin="round"/>
+            <text x="23" y="21" text-anchor="middle" font-size="9" font-weight="bold" fill="#c0562a" font-family="serif">72</text>
+            <line x1="13" y1="25" x2="33" y2="25" stroke="#c0562a" stroke-width="1.5"/>
+            <text x="23" y="34" text-anchor="middle" font-size="6.5" fill="#c0562a" font-family="sans-serif" font-weight="600">SARTHE</text>
+          </svg>
+        </div>
+        <div>
+          <div class="partner-name">Conseil départemental de la Sarthe</div>
+        </div>
+      </div>
+      <div class="partner-desc">Dans le cadre de la dotation cantonale accordée sur projet, les Conseillers Départementaux Yves Calippe et Blandine Affagard du quartier des Sablons soutiennent certaines de nos activités en nous aidant financièrement à les réaliser.</div>
+      <div class="partner-footer">
+        <span class="partner-url">sarthe.fr</span>
+        <span class="partner-arrow">→</span>
+      </div>
+    </a>
+
+    <a class="partner-card" href="https://www.facebook.com/PrefecturedelaSarthe/" target="_blank" rel="noopener" title="Préfecture de la Sarthe">
+      <div class="partner-top">
+        <div class="partner-icon ic-prefo">
+          <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="7"  y="10" width="11" height="26" rx="2" fill="#002395"/>
+            <rect x="18" y="10" width="10" height="26"        fill="#EEEEEE"/>
+            <rect x="28" y="10" width="11" height="26" rx="2" fill="#ED2939"/>
+            <rect x="6"  y="10" width="34" height="26" rx="2" fill="none" stroke="#ccc" stroke-width="1"/>
+            <text x="23" y="30" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#002395" font-family="serif">RF</text>
+          </svg>
+        </div>
+        <div>
+          <div class="partner-name">Préfecture de la Sarthe</div>
+        </div>
+      </div>
+      <div class="partner-desc">Dans le cadre du FDVA (dispositif financier de l'État de soutien à la vie associative), la Préfecture de la Sarthe nous a aidé en 2024 à financer le mariage de nos géants.</div>
+      <div class="partner-footer">
+        <span class="partner-url">facebook.com / Préfecture de la Sarthe</span>
+        <span class="partner-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- AUTRES PARTENAIRES -->
+  <h2 class="section-title"><span class="section-dot"></span>Autres Partenaires</h2>
+  <div class="partners-grid">
+
+    <div class="partner-card" title="Florent Tétart & Claude Marty">
+      <div class="partner-top">
+        <div class="partner-icon ic-bank">
+          <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M23 8 C23 8, 36 14, 36 26 C36 34 30 40 23 40 C16 40 10 34 10 26 C10 14 23 8 23 8 Z" fill="#6ab04c" stroke="#4a8c30" stroke-width="1.8"/>
+            <path d="M23 8 C23 8, 10 14, 10 26" stroke="#4a8c30" stroke-width="1.5" stroke-dasharray="2 2"/>
+            <line x1="23" y1="8"  x2="23" y2="40" stroke="#4a8c30" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="16" y1="20" x2="30" y2="20" stroke="#fff" stroke-width="1.3" opacity="0.6"/>
+            <line x1="13" y1="28" x2="33" y2="28" stroke="#fff" stroke-width="1.3" opacity="0.6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="partner-name">Florent Tétart &amp; Claude Marty</div>
+        </div>
+      </div>
+      <div class="partner-desc">Florent Tétart a créé bénévolement notre site internet et en assure depuis 12 ans le financement de l'abonnement. Claude Marty, auteur compositeur interprète, nous a proposé trois magnifiques concerts pour lesquels il n'a demandé qu'une participation financière très modeste.</div>
+      <div class="partner-footer"></div>
+    </div>
+
+    <a class="partner-card" href="https://www.credit-agricole.fr/ca-anjou-maine/association/informations/j-aime-mon-asso.html" target="_blank" rel="noopener" title="Crédit Agricole – Agence Le Mans Pontlieue">
+      <div class="partner-top">
+        <div class="partner-icon ic-bank">
+          <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M23 8 C23 8, 36 14, 36 26 C36 34 30 40 23 40 C16 40 10 34 10 26 C10 14 23 8 23 8 Z" fill="#6ab04c" stroke="#4a8c30" stroke-width="1.8"/>
+            <path d="M23 8 C23 8, 10 14, 10 26" stroke="#4a8c30" stroke-width="1.5" stroke-dasharray="2 2"/>
+            <line x1="23" y1="8"  x2="23" y2="40" stroke="#4a8c30" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="16" y1="20" x2="30" y2="20" stroke="#fff" stroke-width="1.3" opacity="0.6"/>
+            <line x1="13" y1="28" x2="33" y2="28" stroke="#fff" stroke-width="1.3" opacity="0.6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="partner-name">Crédit Agricole – Agence Le Mans Pontlieue</div>
+        </div>
+      </div>
+      <div class="partner-desc">Dans le cadre du dispositif "J'aime mon asso", le Crédit Agricole a soutenu financièrement plusieurs de nos animations : fabrication du matériel de javelot tir sur cible, baptême du géant Franthias, et mariage de nos deux géants.</div>
+      <div class="partner-footer">
+        <span class="partner-url">credit-agricole.fr / j'aime mon asso</span>
+        <span class="partner-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+</body>
+</html>

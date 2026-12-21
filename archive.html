@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archives — Ch'tis en Maine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-purple: #641AEE;
+            --brand-purple-soft: #E8DEFF;
+            --gold: #c8922a;
+            --gold-light: #e8b84b;
+            --brand-background: #FFFFFF;
+            --brand-surface: #F7F3FF;
+            --brand-text: #171313;
+            --brand-secondary-text: #49382F;
+            --brand-border: #C9B69B;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Source Serif 4', Georgia, serif;
+            background-color: var(--brand-background);
+            color: var(--brand-text);
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        header {
+            background-color: var(--brand-purple);
+            color: white;
+            padding: 60px 40px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(45deg, transparent, transparent 18px, rgba(255,255,255,0.03) 18px, rgba(255,255,255,0.03) 36px);
+        }
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+        }
+        .header-eyebrow {
+            font-size: 0.75rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: white;
+            margin-bottom: 18px;
+            font-weight: 300;
+            position: relative;
+        }
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            font-weight: 900;
+            line-height: 1.1;
+            position: relative;
+            color: white;
+        }
+        header h1 .title-gold { color: var(--gold-light); }
+        header h1 em { color: white; font-style: italic; }
+        .header-sub {
+            margin-top: 12px;
+            font-size: 1rem;
+            color: white;
+            font-style: italic;
+            font-weight: 300;
+            position: relative;
+        }
+
+        .content-wrapper { max-width: 860px; margin: 0 auto; padding: 48px 28px 60px; }
+
+        .page-intro { margin-bottom: 40px; display: flex; align-items: flex-start; gap: 20px; }
+        .page-intro-icon { width: 48px; height: 48px; background: var(--brand-purple); border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .page-intro-text h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--brand-purple); margin-bottom: 4px; }
+        .page-intro-text p { font-size: 0.95rem; color: var(--brand-secondary-text); font-style: italic; }
+
+        .year-folder { margin-bottom: 16px; border: 1px solid var(--brand-border); border-radius: 6px; overflow: hidden; }
+        .year-toggle { width: 100%; background: var(--brand-surface); border: none; cursor: pointer; padding: 20px 28px; display: flex; align-items: center; gap: 18px; text-align: left; transition: background 0.2s; }
+        .year-toggle:hover { background: #F1E9FF; }
+        .year-toggle.open { background: var(--brand-purple); }
+
+        .folder-icon { width: 38px; height: 38px; flex-shrink: 0; position: relative; overflow: visible; }
+        .folder-icon::before { content: ''; position: absolute; bottom: 0; left: 0; width: 38px; height: 28px; background: var(--gold); border-radius: 2px 4px 4px 4px; transition: background 0.2s; z-index: 1; }
+        .folder-icon::after { content: ''; position: absolute; top: 4px; left: 0; width: 18px; height: 10px; background: var(--gold); border-radius: 4px 4px 0 0; transition: background 0.2s; z-index: 2; }
+        .year-toggle.open .folder-icon::before,
+        .year-toggle.open .folder-icon::after { background: var(--gold-light); }
+
+        .year-label { flex: 1; }
+        .year-label .year-number { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: var(--brand-purple); line-height: 1; transition: color 0.2s; }
+        .year-toggle.open .year-label .year-number { color: white; }
+        .year-label .year-meta { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-top: 3px; transition: color 0.2s; }
+        .year-toggle.open .year-label .year-meta { color: var(--gold-light); }
+
+        .year-count { background: var(--gold); color: white; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; padding: 4px 10px; border-radius: 20px; transition: background 0.2s; }
+        .year-toggle.open .year-count { background: rgba(255,255,255,0.2); }
+
+        .chevron { font-size: 1.1rem; color: var(--brand-secondary-text); transition: transform 0.3s, color 0.2s; flex-shrink: 0; }
+        .year-toggle.open .chevron { transform: rotate(180deg); color: rgba(255,255,255,0.7); }
+
+        .articles-panel { display: none; border-top: 1px solid var(--brand-border); background: var(--brand-background); }
+        .articles-panel.open { display: block; }
+
+        .article-item { display: flex; border-bottom: 1px solid var(--brand-border); transition: background 0.2s; animation: fadeIn 0.35s ease both; }
+        .article-item:last-child { border-bottom: none; }
+        .article-item:hover { background: var(--brand-surface); }
+        .article-item:nth-child(1) { animation-delay: 0.05s; }
+        .article-item:nth-child(2) { animation-delay: 0.12s; }
+        .article-item:nth-child(3) { animation-delay: 0.19s; }
+
+        .article-date-col { width: 110px; flex-shrink: 0; padding: 20px 18px 20px 28px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; border-right: 1px solid var(--brand-border); text-align: center; }
+        .article-date-col .day { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--brand-purple); line-height: 1; }
+        .article-date-col .month { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-top: 4px; }
+
+        .article-body { flex: 1; padding: 20px 24px 20px 22px; }
+        .article-tag { display: inline-block; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brand-purple); font-weight: 700; margin-bottom: 6px; }
+        .article-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--brand-purple); line-height: 1.3; margin-bottom: 8px; }
+        .article-excerpt { font-size: 0.9rem; color: var(--brand-secondary-text); line-height: 1.6; margin-bottom: 12px; }
+        .article-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); text-decoration: none; font-weight: 700; transition: color 0.2s; }
+        .article-link::after { content: '→'; transition: transform 0.2s; }
+        .article-link:hover { color: var(--brand-secondary-text); }
+        .article-link:hover::after { transform: translateX(3px); }
+
+        .article-img { width: 100px; flex-shrink: 0; overflow: hidden; display: flex; align-items: center; }
+        .article-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        @media (max-width: 600px) {
+            .article-img { display: none; }
+            .article-date-col { width: 80px; padding: 16px 10px 16px 16px; }
+        }
+
+        footer { background: var(--brand-purple); color: var(--brand-purple-soft); text-align: center; padding: 28px; font-size: 0.8rem; letter-spacing: 0.08em; }
+        footer span { color: var(--gold-light); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-eyebrow">Ch'tis en Maine · Association loi 1901</div>
+    <h1><span class="title-gold">Nos</span> <em>Archives</em></h1>
+    <p class="header-sub">Retrouvez les actualités passées de l'association, classées par année</p>
+</header>
+
+<div class="content-wrapper">
+
+    <div class="page-intro">
+        <div class="page-intro-icon">
+            <svg width="26" height="22" viewBox="0 0 26 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 4C1 2.895 1.895 2 3 2H10L13 5H23C24.105 5 25 5.895 25 7V19C25 20.105 24.105 21 23 21H3C1.895 21 1 20.105 1 19V4Z" fill="#c8922a"/>
+                <path d="M1 8C1 6.895 1.895 6 3 6H23C24.105 6 25 6.895 25 8V19C25 20.105 24.105 21 23 21H3C1.895 21 1 20.105 1 19V8Z" fill="#e8b84b"/>
+            </svg>
+        </div>
+        <div class="page-intro-text">
+            <h2>Archives de l'association</h2>
+            <p>Cliquez sur une année pour découvrir les articles publiés cette année-là.</p>
+        </div>
+    </div>
+
+    <!-- ── 2026 ── -->
+    <div class="year-folder">
+        <button class="year-toggle" onclick="toggleFolder(this)">
+            <div class="folder-icon"></div>
+            <div class="year-label">
+                <div class="year-number">2026</div>
+                <div class="year-meta">Année en cours</div>
+            </div>
+            <span class="year-count">3 articles</span>
+            <span class="chevron">▼</span>
+        </button>
+        <div class="articles-panel">
+            <div class="article-item">
+                <div class="article-date-col">
+                    <div class="day">14</div>
+                    <div class="month">Nov</div>
+                </div>
+                <div class="article-body">
+                    <span class="article-tag">Événement</span>
+                    <div class="article-title">Ambians Carnaval</div>
+                    <div class="article-excerpt">Ch'tis en Maine était à l'honneur au bal Ambians Carnaval organisé par l'association ACMA Caraïbes au Mans.</div>
+                    <a href="article-carnaval" class="article-link">Lire l'article</a>
+                </div>
+            </div>
+            <div class="article-item">
+                <div class="article-date-col">
+                    <div class="day">20</div>
+                    <div class="month">Mars</div>
+                </div>
+                <div class="article-body">
+                    <span class="article-tag">Vie associative</span>
+                    <div class="article-title">Assemblée générale 2026</div>
+                    <div class="article-excerpt">Assemblée Générale Extraordinaire suivie de l'Assemblée Générale Ordinaire - rapport d'activités et rapport financier 2025.</div>
+                    <a href="assembl%C3%A9e" class="article-link">Lire l'article</a>
+                </div>
+            </div>
+            <div class="article-item">
+                <div class="article-date-col">
+                    <div class="day">11</div>
+                    <div class="month">Jan</div>
+                </div>
+                <div class="article-body">
+                    <span class="article-tag">Concert</span>
+                    <div class="article-title">Galette ch'tie et jazzy ! – Claude Marty en ballades</div>
+                    <div class="article-excerpt">Pour la galette des rois 2026, Claude Marty nous a interprété ses propres chansons en s'accompagnant au piano, tandis que Florent Tétart projetait les paroles sur écran. Entrée 10 € galette comprise.</div>
+                    <a href="galette_2026" class="article-link">Lire l'article</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── 2025 ── -->
+    <div class="year-folder">
+        <button class="year-toggle" onclick="toggleFolder(this)">
+            <div class="folder-icon"></div>
+            <div class="year-label">
+                <div class="year-number">2025</div>
+                <div class="year-meta">Archives</div>
+            </div>
+            <span class="year-count">1 article</span>
+            <span class="chevron">▼</span>
+        </button>
+        <div class="articles-panel">
+            <div class="article-item">
+                <div class="article-date-col">
+                    <div class="day">12</div>
+                    <div class="month">Jan</div>
+                </div>
+                <div class="article-body">
+                    <span class="article-tag">Concert</span>
+                    <div class="article-title">Galette ch'tie et jazzy ! – Broadway Mélodies</div>
+                    <div class="article-excerpt">Christophe Heyraud (piano) et Claude Marty (chant) ont enchanté le public avec une expérience immersive dans l'ère du swing, célébrant tout particulièrement Claude Nougaro ainsi que les plus grandes stars du jazz américain. Entrée 10 € galette comprise.</div>
+                    <a href="galette_2025" class="article-link">Lire l'article</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── 2024 ── -->
+    <div class="year-folder">
+        <button class="year-toggle" onclick="toggleFolder(this)">
+            <div class="folder-icon"></div>
+            <div class="year-label">
+                <div class="year-number">2024</div>
+                <div class="year-meta">Archives</div>
+            </div>
+            <span class="year-count">1 article</span>
+            <span class="chevron">▼</span>
+        </button>
+        <div class="articles-panel">
+            <div class="article-item">
+                <div class="article-date-col">
+                    <div class="day">14</div>
+                    <div class="month">Jan</div>
+                </div>
+                <div class="article-body">
+                    <span class="article-tag">Concert</span>
+                    <div class="article-title">Galette ch'tie et jazzy ! – Broadway Mélodies</div>
+                    <div class="article-excerpt">Le pianiste Christophe Heyraud et le chanteur Claude Marty ont offert une expérience immersive dans l'âge d'or du jazz américain (années 40–60) : Fred Astaire, Frank Sinatra, Ella Fitzgerald, Louis Armstrong… suivi d'une galette à la frangipane ou aux pommes. Entrée 6 €.</div>
+                    <a href="galette_2024" class="article-link">Lire l'article</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleFolder(btn) {
+        const panel = btn.nextElementSibling;
+        const isOpen = btn.classList.contains('open');
+        btn.classList.toggle('open', !isOpen);
+        panel.classList.toggle('open', !isOpen);
+    }
+</script>
+
+</body>
+</html>

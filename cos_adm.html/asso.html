@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ch'tis en Maine — Présentation de l'association</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+      :root {
+            --nord-blue: #641AEE;
+            --purple-highlight: #742FEE;
+            --gold: #c8922a;
+            --gold-light: #e8b84b;
+            --cream: #F7F3FF;
+            --warm-white: #FFFFFF;
+            --dark: #171313;
+            --mid: #49382F;
+            --light-border: #C9B69B;
+            --accent-red: #641AEE;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Source Serif 4', Georgia, serif;
+            background-color: var(--warm-white);
+            color: var(--dark);
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        /* ── HEADER ── */
+        header {
+            background-color: var(--nord-blue);
+            color: white;
+            padding: 60px 40px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 18px,
+                rgba(255,255,255,0.03) 18px,
+                rgba(255,255,255,0.03) 36px
+            );
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+        }
+
+        .header-eyebrow {
+            font-family: 'Source Serif 4', serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            margin-bottom: 18px;
+            font-weight: 300;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+            position: relative;
+        }
+
+        header h1 span {
+            color: #FFFFFF;
+        }
+
+        header h1 .gold-title {
+            color: var(--gold);
+        }
+
+        .header-sub {
+            margin-top: 14px;
+            font-size: 1rem;
+            color: #FFFFFF;
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        .header-date {
+            display: inline-block;
+            margin-top: 24px;
+            padding: 6px 18px;
+            border: 1px solid rgba(200,146,42,0.5);
+            border-radius: 2px;
+            font-size: 0.78rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            font-weight: 300;
+        }
+
+        /* ── LAYOUT ── */
+        .content-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 28px 28px;
+        }
+
+        /* ── INTRO BLOCK ── */
+        .intro-block {
+            background: var(--cream);
+            border: 1px solid var(--light-border);
+            padding: 16px 32px;
+            margin: 24px 0 20px;
+            border-radius: 4px;
+        }
+
+        .intro-block p {
+            font-size: 1.05rem;
+            color: var(--mid);
+            font-style: italic;
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+
+        .intro-block strong {
+            font-style: normal;
+            color: var(--dark);
+        }
+
+        /* ── SECTION HEADINGS ── */
+        .section {
+            margin-bottom: 28px;
+        }
+
+        .section-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--dark);
+            padding-bottom: 10px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid var(--light-border);
+            position: relative;
+        }
+
+        .section-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -1px; left: 0;
+            width: 60px; height: 2px;
+            background: var(--gold);
+        }
+
+        /* ── RETOUR INLINE (under each h2) ── */
+        .retour-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 18px;
+            padding: 5px 14px;
+            font-family: 'Source Serif 4', serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--nord-blue);
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid var(--nord-blue);
+            border-radius: 2px;
+            background: transparent;
+            transition: background 0.22s, color 0.22s, transform 0.18s;
+        }
+
+        .retour-inline::before {
+            content: '↑';
+            font-size: 0.9rem;
+        }
+
+        .retour-inline:hover {
+            background: var(--nord-blue);
+            color: white;
+            border-color: var(--nord-blue);
+            transform: translateY(-1px);
+        }
+
+        .sub-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-red);
+            margin: 18px 0 8px;
+            font-style: italic;
+        }
+
+        /* ── BODY TEXT ── */
+        p {
+            margin-bottom: 10px;
+            color: var(--mid);
+        }
+
+        /* ── OBJECTIFS BLOCK ── */
+        .objectifs {
+            background: linear-gradient(120deg, var(--nord-blue), var(--purple-highlight) 52%, var(--nord-blue));
+            color: white;
+            border-radius: 6px;
+            padding: 32px 36px;
+            margin: 28px 0;
+        }
+
+        .objectifs-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .objectifs ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .objectifs ul li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: 1rem;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        .objectifs ul li::before {
+            content: '→';
+            color: var(--gold-light);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* ── REPAS LIST ── */
+        .repas-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        @media (max-width: 600px) {
+            .repas-grid { grid-template-columns: 1fr; }
+        }
+
+        .repas-card {
+            border: 1px solid var(--light-border);
+            border-radius: 4px;
+            padding: 18px 20px;
+            background: var(--cream);
+        }
+
+        .repas-card .season {
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--nord-blue);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .repas-card .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            color: var(--nord-blue);
+            font-weight: 700;
+        }
+
+        /* ── ACTIVITES LIST ── */
+        .activites {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin: 18px 0;
+        }
+
+        .activites li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: 0.97rem;
+            color: var(--mid);
+            line-height: 1.6;
+            padding: 10px 0;
+        }
+
+        .activites li::before {
+            content: '✦';
+            color: var(--gold);
+            font-size: 0.75rem;
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        .activites li strong {
+            color: var(--dark);
+        }
+
+        hr.activite-hr {
+            border: none;
+            border-top: 1px solid var(--light-border);
+            margin: 0;
+        }
+
+        /* ── STAT BAR ── */
+        .stat-band {
+            background: var(--cream);
+            border: 1px solid var(--light-border);
+            border-radius: 6px;
+            padding: 28px 32px;
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 32px 0;
+            text-align: center;
+        }
+
+        .stat-item .number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: var(--nord-blue);
+            line-height: 1;
+        }
+
+        .stat-item .label {
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--nord-blue);
+            margin-top: 6px;
+            font-weight: 600;
+        }
+
+        /* ── PHOTO ── */
+        .photo-geants {
+            text-align: center;
+            margin: 44px 0;
+        }
+
+        .photo-geants img {
+            max-width: 220px;
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 8px 32px rgba(100,26,238,0.18);
+            border: 4px solid white;
+            outline: 1px solid var(--light-border);
+        }
+
+        .photo-geants figcaption {
+            margin-top: 12px;
+            font-style: italic;
+            color: var(--mid);
+            font-size: 0.88rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* ── NAV MENU ── */
+        .nav-menu {
+            background: transparent;
+            padding: 28px 48px 24px;
+            position: static;
+            box-shadow: none;
+            text-align: center;
+        }
+
+        .nav-menu-title {
+            font-family: 'Source Serif 4', serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--nord-blue);
+            margin-bottom: 14px;
+            font-weight: 300;
+        }
+
+        .nav-menu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 auto;
+            display: inline-flex;
+            flex-direction: column;
+            gap: 0;
+            text-align: left;
+        }
+
+        .nav-menu ul li {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            border-top: 1px solid var(--light-border);
+        }
+
+        .nav-menu ul li:last-child {
+            border-bottom: 1px solid var(--light-border);
+        }
+
+        .nav-menu ul li .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.72rem;
+            color: var(--gold);
+            width: 28px;
+            flex-shrink: 0;
+            font-weight: 700;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 11px 0;
+            font-family: 'Source Serif 4', serif;
+            font-size: 1.15rem;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            transition: color 0.2s, padding-left 0.2s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--nord-blue);
+            padding-left: 6px;
+        }
+
+        @media (max-width: 600px) {
+            .nav-menu { padding: 18px 24px; }
+        }
+
+        /* ── RETOUR SOMMAIRE (footer) ── */
+        .retour-wrap {
+            text-align: center;
+            padding: 24px 0 16px;
+        }
+
+        .retour-sommaire {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            font-family: 'Source Serif 4', serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--nord-blue);
+            text-decoration: none;
+            font-weight: 600;
+            border: 1.5px solid var(--gold);
+            border-radius: 2px;
+            background: transparent;
+            transition: background 0.25s, color 0.25s, transform 0.2s;
+        }
+
+        .retour-sommaire::before {
+            content: '↑';
+            font-size: 1rem;
+            color: var(--gold);
+            transition: color 0.25s;
+        }
+
+        .retour-sommaire:hover {
+            background: var(--nord-blue);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .retour-sommaire:hover::before {
+            color: var(--gold-light);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: linear-gradient(120deg, var(--nord-blue), var(--purple-highlight) 52%, var(--nord-blue));
+            color: #FFFFFF;
+            text-align: center;
+            padding: 28px;
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+        }
+
+        footer span { color: var(--gold-light); }
+
+        /* ── ANIMATIONS ── */
+        .section { animation: fadeUp 0.5s ease both; }
+        .section:nth-child(2) { animation-delay: 0.05s; }
+        .section:nth-child(3) { animation-delay: 0.10s; }
+        .section:nth-child(4) { animation-delay: 0.15s; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body id="top">
+
+<header>
+    <div class="header-eyebrow">Association loi 1901 · Préfecture de la Sarthe</div>
+    <h1><span>Ch'tis</span> <span class="gold-title">en Maine</span></h1>
+    <p class="header-sub">Association des Gens du Nord et leurs amis</p>
+    <div class="header-date">Fondée en 1930 · Le Mans, Sarthe</div>
+</header>
+
+<nav class="nav-menu">
+    <div class="nav-menu-title">Sommaire</div>
+    <ul>
+        <li><span class="num">01</span><a href="#objet">Objet de l'association</a></li>
+        <li><span class="num">02</span><a href="#historique">Historique de l'association</a></li>
+        <li><span class="num">03</span><a href="#aujourdhui">L'association aujourd'hui</a></li>
+    </ul>
+</nav>
+
+<div class="content-wrapper">
+
+    <!-- Présentation -->
+    <div class="intro-block">
+        <p><strong>"Ch'tis en Maine"</strong>, association des Gens du Nord et leurs amis, est une association loi 1901 déclarée à la Préfecture de la Sarthe le <strong>23 avril 1930.</strong></p>
+    </div>
+
+    <!-- Objet -->
+    <section class="section" id="objet">
+        <h2 class="section-heading">Objet de l'association</h2>
+        <p>L'association a pour but :</p>
+        <ul class="activites">
+            <li>de perpétuer les mœurs, les coutumes, la littérature, le langage et les traditions de l'Artois, de la Flandre et de la Picardie ;</li>
+            <li>de faire des conférences éducatives afin de mettre en valeur l'importance économique et les richesses artistiques, culturelles, touristiques et folkloriques des départements composant les différentes régions du Nord de la France ;</li>
+            <li>d'organiser des voyages, des excursions collectives pour ses membres et sympathisants ;</li>
+            <li>de créer entre tous les adhérents un lieu de relations fraternelles de bonne et franche camaraderie ;</li>
+            <li>de donner aide et assistance à tous les adhérents.</li>
+        </ul>
+        <a class="retour-inline" href="#top">Retour au sommaire</a>
+    </section>
+
+    <!-- Historique -->
+    <section class="section" id="historique">
+        <h2 class="section-heading">Historique de l'association</h2>
+
+        <h3 class="sub-heading">Création de l'association</h3>
+        <p>L'association est fondée le <strong>23 février 1930</strong> par Monsieur André DUFOUR sous le nom <strong>"Les Gars du Nord"</strong> (Société amicale de la Sarthe). La nécessité s'était fait sentir, après la guerre 14-18, de regrouper les gens du Nord, chassés par l'invasion allemande, et qui, s'étant établis en Sarthe, se sentaient un peu perdus si loin de leurs racines.</p>
+
+        <h3 class="sub-heading">Renaissance de l'association</h3>
+        <p>L'association, qui s'était mise en sommeil pendant la dernière guerre, s'est réveillée en <strong>1951</strong> sous l'égide de Madame CHOINET et de sa fille, Madame DORE, qui ont parcouru le département de la Sarthe afin de rassembler ceux du Nord arrivés lors de l'exode massif de 1940. L'association change alors de nom et devient <strong>"Les Gens du Nord"</strong>, Flandres-Artois-Picardie, Groupe amical de la Sarthe.</p>
+
+        <h3 class="sub-heading">L'association et ses voisines</h3>
+        <p>Sortant du cadre départemental, l'association a noué des relations étroites avec les amicales nordistes voisines (Tours, Angers, Laval, Blois, Orléans, Bourges) qui se sont concrétisées, sous la longue présidence de Monsieur DHEILLY, par un rassemblement régional de plus de <strong>300 nordistes.</strong></p>
+        <a class="retour-inline" href="#top">Retour au sommaire</a>
+    </section>
+
+    <!-- Aujourd'hui -->
+    <section class="section" id="aujourdhui">
+        <h2 class="section-heading">L'association aujourd'hui</h2>
+
+        <p>Aujourd'hui, l'association est toujours bien vivante. Elle a pris le nom de <strong>"Ch'tis en Maine"</strong> en 2010, année de son 80ème anniversaire. Ses membres se retrouvent au cours de quatre repas par an :</p>
+
+        <div class="repas-grid">
+            <div class="repas-card">
+                <div class="season">Février – Mars</div>
+                <div class="name">Le Carnaval</div>
+            </div>
+            <div class="repas-card">
+                <div class="season">Avril – Mai</div>
+                <div class="name">La Ducasse à Pierrots</div>
+            </div>
+            <div class="repas-card">
+                <div class="season">Septembre – Octobre</div>
+                <div class="name">Les Moules-Frites</div>
+            </div>
+            <div class="repas-card">
+                <div class="season">Décembre</div>
+                <div class="name">Fête de Saint-Nicolas</div>
+            </div>
+        </div>
+
+        <p>Depuis 2010, l'association est entrée dans une dynamique nouvelle et développe ses activités en restant fidèle à trois objectifs :</p>
+
+        <div class="objectifs">
+            <div class="objectifs-title">Nos trois objectifs</div>
+            <ul>
+                <li>Promouvoir et partager les valeurs de notre région d'origine</li>
+                <li>Promouvoir sa culture et faire connaître son patrimoine et ses traditions</li>
+                <li>Faciliter les échanges entre gens du Nord et gens de la Sarthe</li>
+            </ul>
+        </div>
+
+        <h3 class="sub-heading">Les nouvelles activités</h3>
+        <p>Depuis quinze ans, les activités se sont diversifiées et l'association a organisé aussi :</p>
+
+        <ul class="activites">
+            <li><strong>Des soirées "biérologie"</strong> pour découvrir l'histoire de la bière, sa fabrication et ses différentes couleurs, avec dégustation de bières du Nord et spécialités gastronomiques.</li>
+            <hr class="activite-hr">
+            <li><strong>Des sorties pique-nique</strong> l'été, à la découverte du patrimoine sarthois et des départements voisins.</li>
+            <hr class="activite-hr">
+            <li><strong>La vente de produits régionaux</strong> au Marché de Noël du Mans, lors de fêtes dans les villages ou quartiers.</li>
+            <hr class="activite-hr">
+            <li><strong>Des concerts</strong> avec des auteurs-compositeurs sarthois originaires du Nord ou non.</li>
+            <hr class="activite-hr">
+            <li><strong>Des expositions</strong> diverses au Kaléidoscope, aux Cinéastes et à la salle Courboulay.</li>
+            <hr class="activite-hr">
+            <li><strong>Des séances de javelot</strong>, tir sur cible, jeu traditionnel du Nord, notamment à la fête des Sablons.</li>
+            <hr class="activite-hr">
+            <li><strong>Des voyages culturels</strong> dans le Nord de la France, en partenariat avec Ch'tis 49 – Amis des Hauts de France.</li>
+            <hr class="activite-hr">
+            <li><strong>Trois FesCh'tivals</strong> : "Si la mine m'était contée" (2014), "Un carnaval en Nord" (2016), et "Le Nord, c'est géant" (2019-2020) pour les 90 ans de l'association.</li>
+            <hr class="activite-hr">
+            <li><strong>Les Vendredis du Ciné Ch'ti</strong>, en partenariat avec Les Cinéastes : films d'animation pour enfants et documentaires sur le Nord.</li>
+        </ul>
+
+        <p style="text-align: justify;">Ch'tis en Maine a participé également à des événements locaux : "Le Mans fait son cirque", "Le grand carnaval" avec la <strong>géante Tiote Léa</strong>, "Le Mans goûte le Monde", "Le Mans rencontre le Monde", le marché de Noël du Mans, et les marchés de Pontlieue et des Jacobins.</p>
+
+        <figure class="photo-geants">
+            <img src="storage/chetis%20.jpg" alt="Le mariage des géants">
+            <figcaption>La géante Tiote Léa — Ch'tis en Maine</figcaption>
+        </figure>
+
+        <h3 class="sub-heading">Les adhérents</h3>
+
+        <p>Le nombre de ses adhérents varie entre 30 et 70 selon les années, mais ce sont près de cent personnes qui participent occasionnellement aux activités de l'association. Les adhérents sont bien sûr des personnes originaires des départements du Nord de la France, mais aussi de la Sarthe ou d'autres départements, séduits par l'accueil et la bonne humeur qui y règnent. Enfin, sur les stands de vente de produits régionaux, l'association a recueilli depuis 10 ans près de 300 adresses électroniques de familles originaires du Nord de la France ou y ayant vécu plusieurs années !</p>
+
+        <h3 class="sub-heading">L'association et ses voisines aujourd'hui</h3>
+        <p>Aujourd'hui, Ch'tis en Maine n'a pu retrouver qu'une seule association de même type dans les départements voisins, celle du Maine-et-Loire : <strong>"Ch'tis 49 – amis des Hauts de France"</strong>.</p>
+        <a class="retour-inline" href="#top">Retour au sommaire</a>
+    </section>
+
+</div>
+
+<div class="retour-wrap"><a class="retour-sommaire" href="#top">Retour au sommaire</a></div>
+
+<footer>
+    <span>Ch'tis en Maine</span> · Association loi 1901 · Préfecture de la Sarthe · Fondée en 1930
+</footer>
+
+</body>
+</html>

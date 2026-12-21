@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assemblée Générale — Ch'tis en Maine</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --wheat:   #FFFFFF;
+  --ink:     #171313;
+  --rust:    #641AEE;
+  --mustard: #c9932a;
+  --sage:    #E8DEFF;
+  --cream:   #FFFFFF;
+  --border:  #C9B69B;
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.35;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  background: var(--wheat);
+  border-bottom: 2px solid var(--border);
+  padding: 0 2rem;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.topbar-logo {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 1.1rem;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.topbar-logo span { color: var(--rust); }
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.2s, gap 0.2s;
+}
+.back-link::before { content: '←'; }
+.back-link:hover { color: var(--rust); gap: 0.8rem; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--rust);
+  color: #FFFFFF;
+  padding: 4rem 2rem 3.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--mustard) 0, var(--mustard) 8px, transparent 8px, transparent 14px);
+}
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 1.2rem;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #FFFFFF;
+}
+.hero h1 .hero-title-main { color: #FFFFFF; }
+.hero h1 em { font-style: italic; color: #FFFFFF; }
+.hero-sub {
+  margin-top: 1.2rem;
+  font-size: 1rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--sage);
+}
+
+/* ── META STRIP ── */
+.meta-strip {
+  background: var(--wheat);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+}
+.meta-item {
+  padding: 0.9rem 2.5rem;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+.meta-item:last-child { border-right: none; }
+.meta-item-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 0.25rem;
+}
+.meta-item-value {
+  font-family: 'Source Serif 4', serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+/* ── LAYOUT ── */
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem 6rem;
+}
+
+/* ── BODY TEXT ── */
+.body-text {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--ink);
+  text-align: justify;
+}
+.body-text p { margin-bottom: 1.4rem; }
+
+/* ── SECTION TITLE ── */
+.section-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rust);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 2.5rem 0 1.2rem;
+}
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── PROGRAMME ── */
+.programme {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+.prog-row {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--border);
+  min-height: 80px;
+}
+.prog-row:last-child { border-bottom: none; }
+.prog-time {
+  background: var(--wheat);
+  padding: 0;
+  width: 140px;
+  min-width: 140px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--rust);
+  border-right: 1px solid var(--border);
+  text-align: center;
+}
+.prog-desc {
+  padding: 0.9rem 1.2rem;
+  font-size: 0.97rem;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+}
+
+/* ── MENU ── */
+.menu {
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+.menu-header {
+  background: var(--rust);
+  color: #FFFFFF;
+  padding: 0.7rem 1.4rem;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+.menu-item {
+  padding: 0.75rem 1.4rem;
+  font-size: 0.97rem;
+  border-bottom: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.menu-item:last-child { border-bottom: none; }
+.menu-item::before {
+  content: '';
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--rust);
+  flex-shrink: 0;
+}
+
+/* ── TARIFS ── */
+.tarifs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+}
+.tarif {
+  background: var(--cream);
+  padding: 1.5rem;
+  text-align: center;
+}
+.tarif-amount {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: var(--rust);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.tarif-unit {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--rust);
+}
+.tarif-label {
+  margin-top: 0.4rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #49382F;
+}
+.tarif-note {
+  margin-top: 0.8rem;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: #49382F;
+  grid-column: 1 / -1;
+  background: var(--cream);
+  padding: 0.6rem 1rem;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+/* ── INSCRIPTION BANNER ── */
+.inscription {
+  position: relative;
+  background: linear-gradient(135deg, #F7F3FF 0%, #FFFFFF 60%, #E8DEFF 100%);
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  padding: 2.2rem 2.4rem 2.2rem 2.2rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  overflow: hidden;
+  box-shadow: 0 2px 20px rgba(100,26,238,0.08), 0 1px 4px rgba(0,0,0,0.05);
+}
+.inscription-icon-wrap {
+  flex-shrink: 0;
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  background: var(--rust);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(100,26,238,0.2);
+}
+.inscription-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.inscription-text {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.inscription-text strong {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rust);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.inscription-text .date-highlight {
+  font-style: italic;
+  color: var(--rust);
+  font-weight: 400;
+  border-bottom: 1px solid var(--rust);
+  padding-bottom: 1px;
+}
+
+@media (max-width: 560px) {
+  .meta-strip { flex-direction: column; }
+  .meta-item { border-right: none; border-bottom: 1px solid var(--border); }
+  .tarifs { grid-template-columns: 1fr; }
+  .inscription { flex-direction: column; text-align: center; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <a href="http://chtis-en-maine.fr/" class="topbar-logo">Ch'tis <span>en Maine</span></a>
+  <a href="http://chtis-en-maine.fr/actualit%C3%A9" class="back-link">Retour aux actualités</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">Vie associative · Le Mans</p>
+  <h1><span class="hero-title-main">Assemblée Générale</span><br><em>Extraordinaire & Ordinaire</em></h1>
+  <p class="hero-sub">Ch'tis en Maine — vendredi 20 mars 2026</p>
+</div>
+
+<!-- META STRIP -->
+<div class="meta-strip">
+  <div class="meta-item">
+    <div class="meta-item-label">Date</div>
+    <div class="meta-item-value">Vendredi 20 mars 2026</div>
+  </div>
+  <div class="meta-item">
+    <div class="meta-item-label">Heure</div>
+    <div class="meta-item-value">18 h 30</div>
+  </div>
+  <div class="meta-item">
+    <div class="meta-item-label">Lieu</div>
+    <div class="meta-item-value">Centre Social Le Kaléidoscope</div>
+  </div>
+  <div class="meta-item">
+    <div class="meta-item-label">Adresse</div>
+    <div class="meta-item-value">9 rue du Cantal, Le Mans</div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<main class="container">
+
+  <div class="body-text">
+<p>La soirée a débuté par une Assemblée Générale Extraordinaire (courte), destinée uniquement à modifier un article des statuts, suivie de l'Assemblée Générale Ordinaire, moment essentiel de la vie associative, avec la présentation du rapport d'activités et du rapport financier de l'année 2025.</p>
+  </div>
+
+  <div class="section-title">Programme de la soirée</div>
+
+  <div class="programme">
+    <div class="prog-row">
+      <div class="prog-time">18 h 30</div>
+      <div class="prog-desc">Assemblée Générale Extraordinaire</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-time">Ensuite</div>
+      <div class="prog-desc">Assemblée Générale Ordinaire</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-time">Après l'AG</div>
+      <div class="prog-desc">Verre de l'amitié</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-time">Repas</div>
+      <div class="prog-desc">Dîner aux saveurs du Nord</div>
+    </div>
+  </div>
+
+  <div class="section-title">Menu du dîner</div>
+
+  <div class="menu">
+    <div class="menu-header">Saveurs du Nord</div>
+    <div class="menu-item">Tarte au Maroilles</div>
+    <div class="menu-item">Haricots blancs à la tomate et saucisse de Toulouse</div>
+    <div class="menu-item">Flan à la chicorée</div>
+  </div>
+
+
+
+
+
+</main>
+</body>
+</html>
