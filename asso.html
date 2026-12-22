@@ -117,28 +117,6 @@
             padding: 0 28px 28px;
         }
 
-        /* ── INTRO BLOCK ── */
-        .intro-block {
-            background: var(--cream);
-            border: 1px solid var(--light-border);
-            padding: 16px 32px;
-            margin: 24px 0 20px;
-            border-radius: 4px;
-        }
-
-        .intro-block p {
-            font-size: 1.05rem;
-            color: var(--mid);
-            font-style: italic;
-            line-height: 1.5;
-            margin-bottom: 0;
-        }
-
-        .intro-block strong {
-            font-style: normal;
-            color: var(--dark);
-        }
-
         /* ── SECTION HEADINGS ── */
         .section {
             margin-bottom: 28px;
@@ -224,7 +202,7 @@
             font-size: 0.85rem;
             letter-spacing: 0.2em;
             text-transform: uppercase;
-            color: var(--gold);
+            color: #FFD700;
             margin-bottom: 20px;
             font-weight: 400;
         }
@@ -318,6 +296,39 @@
 
         .activites li strong {
             color: var(--dark);
+        }
+
+        .activites-detail li {
+            display: grid;
+            grid-template-columns: 18px minmax(250px, 280px) minmax(0, 1fr);
+            column-gap: 14px;
+            row-gap: 0;
+        }
+
+        .activites-detail li strong {
+            grid-column: 2;
+        }
+
+        .activites-detail .activity-description {
+            grid-column: 3;
+        }
+
+        @media (max-width: 760px) {
+            .activites-detail li {
+                grid-template-columns: 18px minmax(0, 1fr);
+                column-gap: 12px;
+                row-gap: 4px;
+            }
+
+            .activites-detail li::before {
+                grid-column: 1;
+                grid-row: 1 / span 2;
+            }
+
+            .activites-detail li strong,
+            .activites-detail .activity-description {
+                grid-column: 2;
+            }
         }
 
         hr.activite-hr {
@@ -506,9 +517,9 @@
 
         /* ── ANIMATIONS ── */
         .section { animation: fadeUp 0.5s ease both; }
-        .section:nth-child(2) { animation-delay: 0.05s; }
-        .section:nth-child(3) { animation-delay: 0.10s; }
-        .section:nth-child(4) { animation-delay: 0.15s; }
+        .section:nth-of-type(1) { animation-delay: 0.05s; }
+        .section:nth-of-type(2) { animation-delay: 0.10s; }
+        .section:nth-of-type(3) { animation-delay: 0.15s; }
 
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(16px); }
@@ -535,12 +546,6 @@
 </nav>
 
 <div class="content-wrapper">
-
-    <!-- Présentation -->
-    <div class="intro-block">
-        <p><strong>"Ch'tis en Maine"</strong>, association des Gens du Nord et leurs amis, est une association loi 1901 déclarée à la Préfecture de la Sarthe le <strong>23 avril 1930.</strong></p>
-    </div>
-
     <!-- Objet -->
     <section class="section" id="objet">
         <h2 class="section-heading">Objet de l'association</h2>
@@ -609,24 +614,24 @@
         <h3 class="sub-heading">Les nouvelles activités</h3>
         <p>Depuis quinze ans, les activités se sont diversifiées et l'association a organisé aussi :</p>
 
-        <ul class="activites">
-            <li><strong>Des soirées "biérologie"</strong> pour découvrir l'histoire de la bière, sa fabrication et ses différentes couleurs, avec dégustation de bières du Nord et spécialités gastronomiques.</li>
+        <ul class="activites activites-detail">
+            <li><strong>Des soirées "biérologie"</strong><span class="activity-description">pour découvrir l'histoire de la bière, sa fabrication et ses différentes couleurs, avec dégustation de bières du Nord et spécialités gastronomiques.</span></li>
             <hr class="activite-hr">
-            <li><strong>Des sorties pique-nique</strong> l'été, à la découverte du patrimoine sarthois et des départements voisins.</li>
+            <li><strong>Des sorties pique-nique</strong><span class="activity-description">l'été, à la découverte du patrimoine sarthois et des départements voisins.</span></li>
             <hr class="activite-hr">
-            <li><strong>La vente de produits régionaux</strong> au Marché de Noël du Mans, lors de fêtes dans les villages ou quartiers.</li>
+            <li><strong>La vente de produits régionaux</strong><span class="activity-description">au Marché de Noël du Mans, lors de fêtes dans les villages ou quartiers.</span></li>
             <hr class="activite-hr">
-            <li><strong>Des concerts</strong> avec des auteurs-compositeurs sarthois originaires du Nord ou non.</li>
+            <li><strong>Des concerts</strong><span class="activity-description">avec des auteurs-compositeurs sarthois originaires du Nord ou non.</span></li>
             <hr class="activite-hr">
-            <li><strong>Des expositions</strong> diverses au Kaléidoscope, aux Cinéastes et à la salle Courboulay.</li>
+            <li><strong>Des expositions</strong><span class="activity-description">diverses au Kaléidoscope, aux Cinéastes et à la salle Courboulay.</span></li>
             <hr class="activite-hr">
-            <li><strong>Des séances de javelot</strong>, tir sur cible, jeu traditionnel du Nord, notamment à la fête des Sablons.</li>
+            <li><strong>Des séances de javelot,</strong><span class="activity-description">tir sur cible, jeu traditionnel du Nord, notamment à la fête des Sablons.</span></li>
             <hr class="activite-hr">
-            <li><strong>Des voyages culturels</strong> dans le Nord de la France, en partenariat avec Ch'tis 49 – Amis des Hauts de France.</li>
+            <li><strong>Des voyages culturels</strong><span class="activity-description">dans le Nord de la France, en partenariat avec Ch'tis 49 – Amis des Hauts de France.</span></li>
             <hr class="activite-hr">
-            <li><strong>Trois FesCh'tivals</strong> : "Si la mine m'était contée" (2014), "Un carnaval en Nord" (2016), et "Le Nord, c'est géant" (2019-2020) pour les 90 ans de l'association.</li>
+            <li><strong>Trois FesCh'tivals :</strong><span class="activity-description">"Si la mine m'était contée" (2014), "Un carnaval en Nord" (2016), et "Le Nord, c'est géant" (2019-2020) pour les 90 ans de l'association.</span></li>
             <hr class="activite-hr">
-            <li><strong>Les Vendredis du Ciné Ch'ti</strong>, en partenariat avec Les Cinéastes : films d'animation pour enfants et documentaires sur le Nord.</li>
+            <li><strong>Les Vendredis du Ciné Ch'ti,</strong><span class="activity-description">en partenariat avec Les Cinéastes : films d'animation pour enfants et documentaires sur le Nord.</span></li>
         </ul>
 
         <p style="text-align: justify;">Ch'tis en Maine a participé également à des événements locaux : "Le Mans fait son cirque", "Le grand carnaval" avec la <strong>géante Tiote Léa</strong>, "Le Mans goûte le Monde", "Le Mans rencontre le Monde", le marché de Noël du Mans, et les marchés de Pontlieue et des Jacobins.</p>

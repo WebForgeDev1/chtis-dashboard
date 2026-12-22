@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand-purple: #641AEE;
+  --purple-surface: #F7F3FF;
+  --white: #FFFFFF;
+  --ink: #171313;
+  --text: #49382F;
+  --gold: #C8922A;
+  --gold-light: #E8B84B;
+  --warm-border: #C9B69B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--white); color: var(--text); font-family: 'Source Serif 4', Georgia, serif; }
+
+.masthead {
+  background: var(--brand-purple);
+  border-bottom: 1px solid var(--warm-border);
+  padding: 1.5rem 2rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+.masthead::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--gold) 0, var(--gold) 8px, transparent 8px, transparent 14px);
+}
+.masthead-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 0.8rem;
+}
+.masthead h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--white);
+}
+.masthead h1 .gold-title { color: var(--gold-light); }
+.masthead h1 em { font-style: italic; color: var(--white); }
+.masthead-sub {
+  margin-top: 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--white);
+}
+
+.content { max-width: 100%; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+.article-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  color: var(--ink);
+  text-align: center;
+}
+.divider { border: none; border-top: 1px solid var(--warm-border); margin-bottom: 1.5rem; }
+
+.event-card {
+  border: 1px solid var(--warm-border);
+  background: var(--white);
+  margin: 0 0 2rem;
+  padding: 1.8rem 2rem;
+  width: 100%;
+}
+.event-card .badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--brand-purple);
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  margin-bottom: 1.2rem;
+}
+.event-card .film-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+.event-card .film-meta {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 1.4rem;
+}
+.event-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  border-top: 1px solid var(--warm-border);
+  padding-top: 1.2rem;
+}
+.event-info-item .label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brand-purple);
+  margin-bottom: 0.25rem;
+}
+.event-info-item .value {
+  font-size: 1rem;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.age-tag {
+  display: inline-block;
+  border: 1.5px solid var(--brand-purple);
+  color: var(--brand-purple);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  margin-top: 0.3rem;
+}
+
+.section-label {
+  font-size: .65rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--brand-purple);
+  margin: 2rem 0 .8rem;
+}
+.section-label::before { content: '— '; }
+
+.body-text {
+  font-size: 1rem;
+  line-height: 1.85;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+blockquote {
+  border: 1px solid var(--warm-border);
+  background: var(--purple-surface);
+  padding: 1rem 1.4rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.info-box {
+  background: var(--purple-surface);
+  border: 1px solid var(--warm-border);
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 1.5rem;
+}
+.info-box .box-title { font-size: 1.1rem; font-weight: 700; margin-bottom: .3rem; color: var(--ink); }
+.info-box .box-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: .65rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.partners {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  border-top: 1px solid var(--warm-border);
+  padding-top: 1.5rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+.partner-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--brand-purple);
+  border: 1px solid var(--warm-border);
+  padding: 0.3rem 0.7rem;
+}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <p class="masthead-label">Association · Le Mans, Pays de la Loire</p>
+  <h1><span class="gold-title">Nos</span> <em>Actualités</em></h1>
+  <p class="masthead-sub">Les moments forts de la vie associative, en images</p>
+</div>
+
+<div class="content">
+
+  <h1 class="article-title">Les Vendredis du Ciné Ch'ti – Les Contes du Pommier</h1>
+  <hr class="divider">
+
+  <div class="event-card">
+    <span class="badge">Projection Cinéma</span>
+    <div class="film-title">Les Contes du Pommier</div>
+    <div class="film-meta">Film d'animation · 1h10 · Présenté aux Cinéastes</div>
+    <div class="event-info-grid">
+      <div class="event-info-item">
+        <div class="label">Date</div>
+        <div class="value">Vendredi 24 avril 2026</div>
+      </div>
+      <div class="event-info-item">
+        <div class="label">Heure</div>
+        <div class="value">16h00</div>
+      </div>
+      <div class="event-info-item">
+        <div class="label">Lieu</div>
+        <div class="value">Les Cinéastes<br><span style="font-size:.85rem;color:var(--text)">Cinéma art et essai</span></div>
+      </div>
+      <div class="event-info-item">
+        <div class="label">Public</div>
+        <div class="value">À partir de 6 ans<br><span class="age-tag">Tout public · Famille</span></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-label">Projection Cinéma</p>
+
+  <p class="body-text">
+    Vendredi 24 avril à 16h, l'association Ch'tis en Maine vous donne rendez-vous aux Cinéastes pour une nouvelle édition des <strong>Vendredis du Ciné Ch'ti</strong>.
+  </p>
+
+  <p class="body-text">
+    Au programme : la projection du film <strong>Les Contes du Pommier</strong> (1h10), accessible à partir de 6 ans. Lors d'un séjour chez leur grand-père, Suzanne, 8 ans, s'improvise conteuse pour illuminer la maison d'histoires imaginaires qu'elle raconte à ses deux frères, afin de combler l'absence de leur grand-mère. Le film est une adaptation de trois contes écrits par <strong>Arnost Goldflam</strong>.
+  </p>
+
+  <blockquote>
+    « Un moment de douceur, d'imagination et de partage à vivre en famille. »
+  </blockquote>
+
+  <p class="section-label">Convivialité</p>
+
+  <div class="info-box">
+    <p class="box-title">Goûter aux saveurs du Nord</p>
+    <p class="box-sub">Après la projection · Aux Cinéastes</p>
+  </div>
+
+  <p class="body-text">
+    La projection sera suivie d'un moment chaleureux autour d'un goûter aux saveurs du Nord. Une belle occasion de se retrouver, d'échanger et de partager un instant convivial entre petits et grands.
+  </p>
+
+  <div class="partners">
+    <span class="partner-tag">Ch'tis en Maine</span>
+    <span class="partner-tag">Pictanovo · Images en Hauts-de-France</span>
+    <span class="partner-tag">Les Cinéastes · Art &amp; Essai</span>
+  </div>
+
+</div>
+</body>
+</html>
